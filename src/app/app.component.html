@@ -1,0 +1,20 @@
+<div class="header">
+  <h1>臺灣各縣市鄉鎮未來3天天氣預報</h1>
+  <h2>台灣天氣預報中心</h2>
+
+  <label>請選擇縣市：</label>
+  <select (change)="switchCity($event)" style="font-size: 1.2em; padding: 5px;">
+    @for (city of cities; track city.name) {
+      <option [value]="city.url">
+        {{ city.name }}
+      </option>
+    }
+  </select>
+</div>
+
+
+
+<app-apidemo [apiUrl]="currentCityUrl"></app-apidemo>
+
+
+<router-outlet />

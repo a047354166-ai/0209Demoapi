@@ -1,0 +1,269 @@
+<div class="Description">
+  <label>請選擇區域：</label>
+  <select (change)="switchLocation($event)" class="location-select">
+    @for (loc of location; track loc.LocationName) {
+    <option [value]="loc.LocationName" [selected]="loc.LocationName === chooseLocation">
+      {{ loc?.LocationName }}
+    </option>
+    }
+  </select>
+  <br /><br />
+  <label>已選擇： {{ chooseLocation }}</label>
+</div>
+
+<div class="display-options">
+  <strong>顯示設定：</strong><br>
+
+  <label style="font-weight: bold; color: #0056b3;">
+    <input type="checkbox"
+           [checked]="isAllSelected"
+           (change)="toggleAll($event)">
+    全選
+  </label>
+
+  @for (opt of displayOptions; track opt.key) {
+    <label>
+      <input type="checkbox"
+             [checked]="selectedKeys.has(opt.key)"
+             (change)="toggleDisplay(opt.key, $event)">
+      {{ opt.label }}
+    </label>
+  }
+</div>
+
+<hr />
+
+<div class="card">
+  @for (weatherElement of weather; track weatherElement?.ElementName) {
+    @if (weatherElement?.Time?.[0]?.ElementValue?.[0]?.WeatherDescription !== '天氣預報綜合描述') {
+
+      @if (hasSelectedData(weatherElement)) {
+
+        <div class="cardContent">
+          <h5 class="ElementName">{{ weatherElement?.ElementName }}</h5>
+
+          @if (selectedKeys.has('Temperature') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.Temperature) {
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div class="Temperature">{{ weatherElement.Time[0].ElementValue[0].Temperature }} °C</div>
+               @let temp = weatherElement.Time[0].ElementValue[0].Temperature;
+               @if (temp >= 30) { <img src="/img/hot.png" width="100" height="100" title="炎熱" class="temp"> }
+               @else if (temp >= 20) { <img src="/img/warm.png" width="100" height="100" title="舒適" class="temp"> }
+               @else if (temp >= 15) { <img class="temp" src="/img/cool.png" width="100" height="100" title="涼爽"> }
+               @else { <img src="/img/cold.png" width="100" height="100" title="寒冷" class="temp"> }
+            </div>
+          }
+
+          @if (selectedKeys.has('ComfortIndex') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.MinComfortIndex) {
+
+          }
+
+          @if (selectedKeys.has('WeatherDescription') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.WeatherDescription) {
+
+            <div class="time-range" style="margin-bottom: 5px; font-weight: bold; color: #555;">
+              時間：
+              {{ weatherElement.Time[0].StartTime | date:'MM/dd HH:mm' }} ~
+              {{ weatherElement.Time[0].EndTime | date:'HH:mm' }}
+            </div>
+
+
+          }
+
+
+
+          @if (selectedKeys.has('DewPoint') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.DewPoint) {
+            <img src="/img/DewPoint.png" width="100" height="100" title="露點溫度圖示" class="temp">
+            <div class="DewPoint">{{ weatherElement.Time[0].ElementValue[0].DewPoint }}°C</div>
+          }
+
+          @if (selectedKeys.has('RelativeHumidity') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.RelativeHumidity) {
+            <img src="/img/RelativeHumidity.png" width="100" height="100" title="相對濕度圖示" class="temp">
+            <div class="RelativeHumidity">{{ weatherElement.Time[0].ElementValue[0].RelativeHumidity }}%</div>
+          }
+
+         @if (selectedKeys.has('ApparentTemperature') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.ApparentTemperature) {
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <div class="ApparentTemperature">
+      {{ weatherElement.Time[0].ElementValue[0].ApparentTemperature }} °C
+    </div>
+
+      @let apparent = +weatherElement.Time[0].ElementValue[0].ApparentTemperature;
+
+      @if (apparent >= 30) {
+        <img src="/img/apparent_30-34.png" width="100" height="100" title="體感 30–34°C" class="temp">
+      }
+      @else if (apparent >= 25) {
+        <img src="/img/apparent_25-29.png" width="100" height="100" title="體感 25–29°C" class="temp">
+      }
+      @else if (apparent >= 20) {
+        <img src="/img/apparent_20-24.png" width="100" height="100" title="體感 20–24°C" class="temp">
+      }
+      @else if (apparent >= 15) {
+        <img src="/img/apparent_15-19.png" width="100" height="100" title="體感 15–19°C" class="temp">
+      }
+      @else {
+        <img src="/img/apparent_10-14.png" width="100" height="100" title="體感 10–14°C" class="temp">
+      }
+  </div>
+}
+
+          @if (selectedKeys.has('WeatherCode') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.WeatherCode) {
+            <div class="WeatherCode">天氣代碼：{{ weatherElement.Time[0].ElementValue[0]?.WeatherCode }}</div>
+          }
+
+          @if (selectedKeys.has('ComfortIndex') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.ComfortIndex) {
+            <div class="ComfortIndex">{{ weatherElement.Time[0].ElementValue[0].ComfortIndex }}</div>
+          }
+
+         @if (selectedKeys.has('ComfortIndexDescription') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.ComfortIndexDescription) {
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <div class="ComfortIndexDescription">
+      {{ weatherElement.Time[0].ElementValue[0].ComfortIndexDescription }}
+    </div>
+
+    @let ciDesc = weatherElement.Time[0].ElementValue[0].ComfortIndexDescription;
+
+    @if (ciDesc == '非常寒冷') { <img src="/img/ci_0-9_verycold.png" width="100" height="100" title="非常寒冷" class="temp"> }
+    @else if (ciDesc == '寒冷') { <img src="/img/ci_11-15_cold.png" width="100" height="100" title="寒冷" class="temp"> }
+    @else if (ciDesc == '稍有寒意') { <img src="/img/ci_16-19_chilly.png" width="100" height="100" title="稍有寒意" class="temp"> }
+    @else if (ciDesc == '舒適') { <img src="/img/ci_20-26_comfortable.png" width="100" height="100" title="舒適" class="temp"> }
+    @else if (ciDesc == '悶熱') { <img src="/img/ci_27-30_hot.png" width="100" height="100" title="悶熱" class="temp"> }
+    @else if (ciDesc == '非常悶熱(容易中暑)') { <img src="/img/ci_31-99_veryhot.png" width="100" height="100" title="非常悶熱(容易中暑)" class="temp"> }
+    @else { <img src="/img/ci_20-26_comfortable.png" width="100" height="100" title="其他/未分類" class="temp"> }
+  </div>
+}
+
+
+          @if (selectedKeys.has('WindSpeed') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.WindSpeed) {
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <div class="WindSpeed">{{ weatherElement.Time[0].ElementValue[0].WindSpeed }}m/s</div>
+
+    @let windSpeed = weatherElement.Time[0].ElementValue[0].WindSpeed;
+
+    @if (windSpeed == '1') { <img src="/img/wind_speed_1.png" width="100" height="100" title="風速 1" class="temp"> }
+    @else if (windSpeed == '2') { <img src="/img/wind_speed_2.png" width="100" height="100" title="風速 2" class="temp"> }
+    @else if (windSpeed == '3') { <img src="/img/wind_speed_3.png" width="100" height="100" title="風速 3" class="temp"> }
+    @else { <img src="/img/wind_speed_4+.png" width="100" height="100" title="風速 4+" class="temp"> }
+  </div>
+}
+
+@if (selectedKeys.has('WindDirection') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.WindDirection) {
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <div class="WindDirection">{{ weatherElement.Time[0].ElementValue[0].WindDirection }}</div>
+
+    @let wd = weatherElement.Time[0].ElementValue[0].WindDirection;
+
+    @if (wd == '北風') { <img src="/img/wind_N.png" width="100" height="100" title="北風" class="temp"> }
+    @else if (wd == '東北風') { <img src="/img/wind_NE.png" width="100" height="100" title="東北風" class="temp"> }
+    @else if (wd == '東風') { <img src="/img/wind_E.png" width="100" height="100" title="東風" class="temp"> }
+    @else if (wd == '東南風') { <img src="/img/wind_SE.png" width="100" height="100" title="東南風" class="temp"> }
+    @else if (wd == '南風') { <img src="/img/wind_S.png" width="100" height="100" title="南風" class="temp"> }
+    @else if (wd == '西南風') { <img src="/img/wind_SW.png" width="100" height="100" title="西南風" class="temp"> }
+    @else if (wd == '西風') { <img src="/img/wind_W.png" width="100" height="100" title="西風" class="temp"> }
+    @else if (wd == '西北風') { <img src="/img/wind_NW.png" width="100" height="100" title="西北風" class="temp"> }
+
+    @else if (wd == '偏北風') { <img src="/img/wind_N_var.png" width="100" height="100" title="偏北風" class="temp"> }
+    @else if (wd == '偏東風') { <img src="/img/wind_E_var.png" width="100" height="100" title="偏東風" class="temp"> }
+    @else if (wd == '偏南風') { <img src="/img/wind_S_var.png" width="100" height="100" title="偏南風" class="temp"> }
+    @else if (wd == '偏西風') { <img src="/img/wind_W_var.png" width="100" height="100" title="偏西風" class="temp"> }
+
+    @else { <img src="/img/wind_N.png" width="100" height="100" title="其他/未分類" class="temp"> }
+  </div>
+}
+
+@if (selectedKeys.has('ProbabilityOfPrecipitation') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.ProbabilityOfPrecipitation) {
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <div class="ProbabilityOfPrecipitation">
+      {{ weatherElement.Time[0].ElementValue[0].ProbabilityOfPrecipitation }}%
+    </div>
+
+    @let pop = +weatherElement.Time[0].ElementValue[0].ProbabilityOfPrecipitation;
+
+    @if (pop >= 80) { <img src="/img/pop_80-100.png" width="100" height="100" title="降雨機率 80–100%" class="temp"> }
+    @else if (pop >= 60) { <img src="/img/pop_60-79.png" width="100" height="100" title="降雨機率 60–79%" class="temp"> }
+    @else if (pop >= 40) { <img src="/img/pop_40-59.png" width="100" height="100" title="降雨機率 40–59%" class="temp"> }
+    @else if (pop >= 20) { <img src="/img/pop_20-39.png" width="100" height="100" title="降雨機率 20–39%" class="temp"> }
+    @else { <img src="/img/pop_0-19.png" width="100" height="100" title="降雨機率 0–19%" class="temp"> }
+  </div>
+}
+
+
+          @if (selectedKeys.has('Weather') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.Weather) {
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <div class="Weather">{{ weatherElement.Time[0].ElementValue[0].Weather }}</div>
+
+    @let wxCode = weatherElement.Time[0].ElementValue[0].WeatherCode;
+
+    @if (wxCode == '01') { <img src="/img/wx_01_sunny.png" width="100" height="100" title="晴" class="temp"> }
+    @else if (wxCode == '04') { <img src="/img/wx_04_cloudy.png" width="100" height="100" title="多雲" class="temp"> }
+    @else if (wxCode == '07') { <img src="/img/wx_07_overcast.png" width="100" height="100" title="陰" class="temp"> }
+
+    @else if (wxCode == '08') { <img src="/img/wx_08_rain_partly.png" width="100" height="100" title="多雲陣雨/短暫雨" class="temp"> }
+    @else if (wxCode == '09') { <img src="/img/wx_09_rain.png" width="100" height="100" title="多雲時陰短暫雨" class="temp"> }
+    @else if (wxCode == '10') { <img src="/img/wx_10_rain_overcast.png" width="100" height="100" title="陰時多雲短暫雨" class="temp"> }
+    @else if (wxCode == '11') { <img src="/img/wx_11_rainy.png" width="100" height="100" title="雨天/陰短暫雨" class="temp"> }
+    @else if (wxCode == '12') { <img src="/img/wx_12_rain.png" width="100" height="100" title="多雲時陰有雨/陣雨" class="temp"> }
+    @else if (wxCode == '13') { <img src="/img/wx_13_rain.png" width="100" height="100" title="陰時多雲有雨/陣雨" class="temp"> }
+    @else if (wxCode == '14') { <img src="/img/wx_14_rain.png" width="100" height="100" title="陰雨/陣雨" class="temp"> }
+
+    @else if (wxCode == '15') { <img src="/img/wx_15_thunder_partly.png" width="100" height="100" title="多雲陣雨或雷雨" class="temp"> }
+    @else if (wxCode == '16') { <img src="/img/wx_16_thunder.png" width="100" height="100" title="多雲時陰陣雨或雷雨" class="temp"> }
+    @else if (wxCode == '17') { <img src="/img/wx_17_thundershowers.png" width="100" height="100" title="陰時多雲雷陣雨" class="temp"> }
+    @else if (wxCode == '18') { <img src="/img/wx_18_thunder_rain.png" width="100" height="100" title="陰雷陣雨/雷雨" class="temp"> }
+
+    @else if (wxCode == '19') { <img src="/img/wx_19_rain_partly.png" width="100" height="100" title="晴午後局部雨" class="temp"> }
+    @else if (wxCode == '20') { <img src="/img/wx_20_rain_partly.png" width="100" height="100" title="多雲午後局部雨" class="temp"> }
+    @else if (wxCode == '21') { <img src="/img/wx_21_thunder_partly.png" width="100" height="100" title="晴午後陣雨或雷雨" class="temp"> }
+    @else if (wxCode == '22') { <img src="/img/wx_22_thunder_partly.png" width="100" height="100" title="多雲午後局部陣雨或雷雨" class="temp"> }
+
+    @else { <img src="/img/wx_07_overcast.png" width="100" height="100" title="其他/未分類" class="temp"> }
+  </div>
+}
+
+
+          @if (selectedKeys.has('BeaufortScale') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.BeaufortScale) {
+            <div class="BeaufortScale">蒲福風級：{{ weatherElement.Time[0].ElementValue[0].BeaufortScale }} 級</div>
+          }
+
+          @if (selectedKeys.has('MaxTemperature') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.MaxTemperature) {
+            <img src = "/img/temp_max.png" width="100" height="100" title="最高溫度圖示" class="temp">
+            <div class="MaxTemperature">{{ weatherElement.Time[0].ElementValue[0].MaxTemperature }}°C</div>
+          }
+
+          @if (selectedKeys.has('MinTemperature') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.MinTemperature) {
+            <img src="/img/temp_min.png" width="100" height="100" title="最低溫度圖示" class="temp">
+             <div class="MinTemperature">{{ weatherElement.Time[0].ElementValue[0].MinTemperature }}°C</div>
+
+          }
+
+          @if (selectedKeys.has('MaxApparentTemperature') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.MaxApparentTemperature) {
+            <img src="/img/apparent_max.png" width="100" height="100" title="最高體感溫度圖示" class="temp">
+            <div class="MaxApparentTemperature">{{ weatherElement.Time[0].ElementValue[0].MaxApparentTemperature }} °C</div>
+          }
+
+          @if (selectedKeys.has('MinApparentTemperature') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.MinApparentTemperature) {
+            <img src="/img/apparent_min.png" width="100" height="100" title="最低體感溫度圖示" class="temp">
+            <div class="MinApparentTemperature">{{ weatherElement.Time[0].ElementValue[0].MinApparentTemperature }} °C</div>
+          }
+
+          @if (selectedKeys.has('UVI') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.UVI) {
+            <div>紫外線指數：{{ weatherElement.Time[0].ElementValue[0].UVI }}</div>
+          }
+
+          @if (selectedKeys.has('ComfortIndex') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.MaxComfortIndex) {
+            <img src="/img/comfort_max.png" width="100" height="100" title="舒適度指數圖示" class="temp">
+            <div class="MaxComfortIndex">{{ weatherElement.Time[0].ElementValue[0].MaxComfortIndex }}</div>
+          }
+          @if (selectedKeys.has('ComfortIndex') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.MinComfortIndex) {
+            <img src="/img/comfort_min.png" width="100" height="100" title="舒適度指數圖示" class="temp">
+             <div class="MinComfortIndex">{{ weatherElement.Time[0].ElementValue[0].MinComfortIndex }}</div>
+          }
+
+          @if (selectedKeys.has('WeatherDescription') && weatherElement?.Time?.[0]?.ElementValue?.[0]?.WeatherDescription) {
+            <div class="Description">天氣預報描述：{{ weatherElement.Time[0].ElementValue[0]?.WeatherDescription }}</div>
+          }
+
+        </div>
+      }
+    }
+
+}

@@ -1,0 +1,213 @@
+.card{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+}
+
+.cardContent {
+  /* 原有的設定保持不變 */
+  border: 2px solid #000;
+  min-width: 25%;
+  margin: 5px;
+  padding: 5px;
+  text-align: center;
+  border-radius: 10px;
+  background-color: #bae3fd;
+
+  /* 新增：設定過渡動畫時間，讓變化很滑順 */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer; /* 讓滑鼠變成手指形狀，暗示可點擊 */
+
+}
+
+/* 新增：滑鼠懸停 (Hover) 時的狀態 */
+.cardContent:hover {
+  transform: translateY(-10px);
+  /* 使用深藍色陰影，而非黑色 */
+  box-shadow: 0 10px 25px rgba(0, 100, 255, 0.5);
+  background-color: #a0d8fc;
+}
+
+.Description{
+  text-align: center;
+  background-color: #eee;
+  padding: 30px;
+}
+
+.herder {
+  text-align: center;
+  background-color: #6e9399;
+  padding: 30px;
+  margin-left: 100px;
+
+}
+
+.display-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #f5f5f5;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.display-options label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px 10px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  user-select: none;
+}
+
+.display-options label:hover {
+  background: #e9e9e9;
+}
+
+
+
+.Temperature {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-left: 160px ;
+}
+
+.DewPoint {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-left: 10px;
+}
+
+.RelativeHumidity {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-left: 10px;
+}
+
+.ApparentTemperature {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-left: 140px;
+}
+
+.MaxTemperature {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+
+}
+.MinTemperature {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+
+}
+.MaxApparentTemperature {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+
+}
+.MinApparentTemperature {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+
+}
+
+.Weather {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-left: 140px;
+}
+
+.WindSpeed {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-left: 140px;
+}
+
+.WindDirection {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-left: 140px;
+}
+
+.BeaufortScale {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-left: 20px;
+}
+
+.ProbabilityOfPrecipitation {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-left: 140px;
+}
+
+.MaxComfortIndex {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+
+}
+
+.MinComfortIndex {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+
+}
+
+.ComfortIndex {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+
+}
+
+.ComfortIndexDescription {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-left: 140px;
+}
+
+.ElementName {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+
+}
